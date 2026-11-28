@@ -28,8 +28,10 @@ A photo gallery for the people who matter most. Upload photos, add captions, and
 ![Upload](docs/screenshots/share.png)
 
 ### Mobile view
-<img src="docs/screenshots/mobile_view.jpg" alt="Mobile view" width="300">
-<img src="docs/screenshots/mobile_lightbox.jpg" alt="Mobile lightbox" width="300">
+<p>
+    <img src="docs/screenshots/mobile_view.jpg" alt="Mobile view" width="400">
+    <img src="docs/screenshots/mobile_lightbox.jpg" alt="Mobile lightbox" width="400">
+</p>
 
 ## Tech Stack
 
