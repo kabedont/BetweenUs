@@ -2,7 +2,8 @@ import {supabase} from './supabaseClient'
 import imageCompression from 'browser-image-compression';
 
 async function uploadImage(file){
-    const fileName = `${Date.now()}_${file.name}`
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const fileName = `${Date.now()}_${safeName}`;
 
     const options = {
         maxSizeMB: 0.5,
