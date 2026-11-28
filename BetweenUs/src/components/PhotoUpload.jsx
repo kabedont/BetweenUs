@@ -5,8 +5,8 @@ import uploadImage from '../uploadImage';
 
 function PhotoUpload({gridSize, mode, rows, cols, totalSlots, photos, setPhotos, description, setDescription, isExpiryModalOpen, closeExpiryModal, handleShare, gallerySaved, setGallerySaved}) {
   //cleanup when user leaves website
-  const [uploadedPaths, setUploadedPaths] = useState([]);
   const gallerySavedRef = useRef(false);
+  const pathsListRef = useRef([]);
 
   //uploaded pictures
   const [selectedSlot, setSelectedSlot] = useState(null); //remember clicked slot
@@ -19,11 +19,11 @@ function PhotoUpload({gridSize, mode, rows, cols, totalSlots, photos, setPhotos,
   //cleanup function
   const cleanupUnusedImages = async () => {
     console.log("cleanup running, gallerySaved:", gallerySavedRef.current)
-    if (mode === "edit" && !gallerySavedRef.current && uploadedPaths.length > 0){
+    if (!gallerySavedRef.current && pathsListRef.current.length > 0){
       console.log("DELETING IMAGES")
       await supabase.storage
         .from('galleries')
-        .remove(uploadedPaths);
+        .remove(pathsListRef.current);
     }
   };
 
@@ -31,7 +31,7 @@ function PhotoUpload({gridSize, mode, rows, cols, totalSlots, photos, setPhotos,
     return () => {
       cleanupUnusedImages().catch(console.error);
     };
-  }, [mode, gallerySaved, uploadedPaths]);
+  }, []);
 
   const handleFileSelect = async (event) => {
     const file = event.target.files[0];
@@ -51,7 +51,7 @@ function PhotoUpload({gridSize, mode, rows, cols, totalSlots, photos, setPhotos,
 
     const imgUrl = result.publicUrl;
 
-    setUploadedPaths(prev => [...prev, result.filePath]);
+    pathsListRef.current = [...pathsListRef.current, result.filePath];
 
     setUploadingSlots(prev => ({...prev, [selectedSlot]: false}));  //slot marked as 'done'
 
